@@ -267,8 +267,9 @@
   transform: translate(-50%, -50%);
 }
 
-.skill-orbit__track > span > span {
+.skill-orbit__track > span > button {
   display: block;
+  cursor: pointer;
   padding: 0.24rem 0.46rem;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -280,9 +281,39 @@
 }
 
 .skill-orbit__track[data-paused="true"],
-.skill-orbit__track[data-paused="true"] > span > span {
+.skill-orbit__track[data-paused="true"] > span > button {
   animation-play-state: paused;
 }
+
+.skill-orbit__track:has(button:focus-visible),
+.skill-orbit__track:has(button:focus-visible) button {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .skill-orbit__track:has(button:hover),
+  .skill-orbit__track:has(button:hover) button {
+    animation-play-state: paused;
+  }
+}
+
+.skill-orbit__track button[aria-pressed="true"] {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.skill-orbit__description {
+  width: 100%;
+  min-height: 11rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--surface);
+}
+
+.skill-orbit__description h3 { margin: 0 0 0.55rem; }
+.skill-orbit__description p { margin: 0.45rem 0 0; color: var(--muted); }
+.skill-orbit__description strong { color: var(--text); }
 
 @keyframes skill-orbit-rotate { to { transform: rotate(1turn); } }
 
@@ -316,6 +347,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skill-orbit__track, .skill-orbit__track > span > span { animation: none; }
+  .skill-orbit__track, .skill-orbit__track > span > button { animation: none; }
   .skill-orbit__toggle { display: none; }
 }

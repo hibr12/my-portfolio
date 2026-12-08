@@ -76,7 +76,7 @@ export const projects = [
 export const skillGroups = [
   {
     title: 'Frontend',
-    skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Flutter'],
+    skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Next.js', 'Flutter'],
   },
   {
     title: 'Backend',
@@ -84,7 +84,7 @@ export const skillGroups = [
   },
   {
     title: 'Database',
-    skills: [ 'MongoDB'],
+    skills: ['MongoDB', 'PostgreSQL'],
   },
   {
     title: 'Tools',

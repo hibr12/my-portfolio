@@ -1,0 +1,17 @@
+export const skillDescriptions = {
+  HTML: ['Markup language that gives a web page its structure.', 'Structure the controls and results in Physics Simulation Lab.'],
+  CSS: ['Styles layouts, colors, and animation across screen sizes.', 'Keep the Physics Simulation Lab controls usable on phones and desktops.'],
+  JavaScript: ['Programming language that adds interaction and logic to web pages.', 'Calculate motion and respond to changes in force, friction, and gravity in Physics Simulation Lab.'],
+  React: ['Library for building interfaces from reusable components.', 'Build reusable course cards and lesson screens in EduLearn.'],
+  'Next.js': ['A React framework with routing, server rendering, and server-side code.', 'For a future EduLearn upgrade, render public course pages on the server so they are easier to find and share.'],
+  Flutter: ['Toolkit for building cross-platform apps from one codebase.', 'Build a mobile companion for Intern Finder so students can browse openings and track applications.'],
+  'Node.js': ['Runtime for running JavaScript outside the browser.', 'Run Intern Finder’s backend to handle accounts, internship listings, and applications.'],
+  Express: ['Node.js framework for defining HTTP routes and middleware.', 'Create the Intern Finder endpoints that accept applications and retrieve their status.'],
+  MongoDB: ['Document database that stores records in flexible, JSON-like structures.', 'Store internship listings and application records in Intern Finder.'],
+  PostgreSQL: ['Relational database that uses SQL, constraints, and transactions to keep related records consistent.', 'Use it in EduLearn to link students, courses, enrollments, and quiz results.'],
+  Git: ['Version control system for tracking changes and working on branches.', 'Develop a new booking feature for Abay Car Rentals on a branch and review its diff before merging.'],
+  GitHub: ['Platform for hosting Git repositories and collaborating through pull requests.', 'Publish the portfolio source and trigger a Vercel deployment when changes reach main.'],
+  Prisma: ['Database toolkit that maps application models to tables and generates a query client.', 'Manage EduLearn’s PostgreSQL schema and query course enrollments from its backend.'],
+  Laravel: ['PHP framework for building web applications and APIs.', 'Implement vehicle, booking, and admin workflows in the Abay Car Rentals backend.'],
+  Canvas: ['Browser API for drawing and updating graphics with JavaScript.', 'Draw moving objects and their trails in Physics Simulation Lab.'],
+};
