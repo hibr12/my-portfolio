@@ -9,7 +9,7 @@ const Navbar = memo(function Navbar({ theme, onToggleTheme }) {
   const [activeSection, setActiveSection] = useState('home');
   const [isNavigating, setIsNavigating] = useState(false);
   const { settings } = useData();
-  const navLinks = settings.navigation?.links || [
+  const configuredLinks = settings.navigation?.links || [
     { label: 'Home', href: '#home' },
     { label: 'About', href: '#about' },
     { label: 'Projects', href: '#projects' },
@@ -17,6 +17,9 @@ const Navbar = memo(function Navbar({ theme, onToggleTheme }) {
     { label: 'Certificates', href: '#certificates' },
     { label: 'Contact', href: '#contact' },
   ];
+  const navLinks = configuredLinks.some((link) => link.href === '#timeline')
+    ? configuredLinks
+    : [...configuredLinks, { label: 'Timeline', href: '#timeline' }];
   const { scrollToSection } = useSmoothScroll();
 
   useEffect(() => {
@@ -26,13 +29,14 @@ const Navbar = memo(function Navbar({ theme, onToggleTheme }) {
         window.requestAnimationFrame(() => {
           setScrolled(window.scrollY > 12);
 
-          const sections = ['home', 'about', 'projects', 'skills', 'certificates', 'contact'];
+          const sections = ['timeline', 'home', 'about', 'projects', 'skills', 'certificates', 'contact'];
           const scrollY = window.scrollY + 100;
 
           for (const section of sections) {
             const element = document.getElementById(section);
             if (element) {
-              const { offsetTop, offsetHeight } = element;
+              const offsetTop = element.getBoundingClientRect().top + window.scrollY;
+              const { offsetHeight } = element;
               if (scrollY >= offsetTop && scrollY < offsetTop + offsetHeight) {
                 setActiveSection(section);
                 break;
@@ -66,7 +70,7 @@ const Navbar = memo(function Navbar({ theme, onToggleTheme }) {
           {settings.hero?.name?.split(' ')[0] || 'Hibru'}
         </a>
 
-        <nav className={`navbar__links ${isOpen ? 'navbar__links--open' : ''}`} aria-label="Main navigation">
+        <nav id="mobile-nav" className={`navbar__links ${isOpen ? 'navbar__links--open' : ''}`} aria-label="Main navigation">
           {navLinks.map((link) => (
             <a
               key={link.label}

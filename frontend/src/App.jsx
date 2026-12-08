@@ -126,7 +126,7 @@ function Portfolio() {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <>
+    <div className="portfolio-site">
       <SeoUpdater />
       <a className="skip-link" href="#main-content">
         Skip to content
@@ -157,7 +157,7 @@ function Portfolio() {
       <Suspense fallback={<FooterFallback />}>
         <Footer />
       </Suspense>
-    </>
+    </div>
   );
 }
 

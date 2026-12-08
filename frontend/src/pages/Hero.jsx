@@ -1,88 +1,54 @@
-import { memo, lazy, Suspense, useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useData } from '../context/DataContext.jsx';
-import { useInView } from '../hooks/useInView.js';
+import { featuredProjects } from '../data/portfolioData.js';
 
-const DeveloperWorkspace = lazy(() => import('../components/three/DeveloperWorkspace.jsx'));
-
-function Hero3DFallback() {
-  return <div className="hero__3d-fallback" aria-hidden="true" />;
-}
-
-const Hero = memo(function Hero() {
-  const { settings } = useData();
-  const { hero } = settings;
-  const [contentRef, contentInView] = useInView({ threshold: 0.1 });
-  const [visualRef, visualInView] = useInView({ threshold: 0.1 });
-  const [sectionRef, sectionInView] = useInView({ threshold: 0.1 });
-
-  // Force hero to be visible immediately since it's the first section
-  const [heroVisible, setHeroVisible] = useState(false);
-  useEffect(() => { setHeroVisible(true); }, []);
+export default function Hero() {
+  const { settings, skillGroups } = useData();
+  const { hero, social } = settings;
+  const [command, setCommand] = useState('whoami');
+  const commands = {
+    whoami: hero.title,
+    projects: featuredProjects.map(({ title }) => title).join(' · '),
+    stack: [...new Set(skillGroups.flatMap(({ skills }) => skills))].join(' · '),
+  };
 
   return (
-    <section ref={sectionRef} className={`hero section hero--fullwidth ${sectionInView || heroVisible ? 'is-visible' : ''}`} id="home" aria-label="Introduction">
-      <div className="hero__workspace-bg" aria-hidden="true">
-        <Suspense fallback={<Hero3DFallback />}>
-          <DeveloperWorkspace />
-        </Suspense>
+    <section className="section portfolio-hero" id="home" aria-label="Introduction">
+      <div className="portfolio-hero__intro">
+        <p className="eyebrow">Developer portfolio</p>
+        <h1>{hero.name}</h1>
+        <p className="portfolio-hero__role">{hero.title}</p>
+        <p className="portfolio-hero__bio">{hero.bio}</p>
+        <div className="hero__actions">
+          <a className="button button--primary" href="#projects">Explore projects</a>
+          <a className="button button--secondary" href="#contact">Get in touch</a>
+        </div>
       </div>
 
-      <div className="hero__overlay">
-        <div
-          ref={contentRef}
-          className={`hero__content reveal-slide-up ${contentInView ? 'is-visible' : ''}`}
-        >
-          <p className={`eyebrow reveal-slide-left reveal-delay-hero-1 ${contentInView ? 'is-visible' : ''}`}>
-            Hello, I am{' '}
-          </p>
-          <h1 className={`reveal-slide-up reveal-delay-hero-2 ${contentInView ? 'is-visible' : ''}`}>
-            {hero.name}
-          </h1>
-          <h2 className={`reveal-slide-left reveal-delay-hero-3 ${contentInView ? 'is-visible' : ''}`}>
-            {hero.title}
-          </h2>
-          <p className={`reveal-slide-right reveal-delay-hero-4 ${contentInView ? 'is-visible' : ''}`}>
-            {hero.bio}
-          </p>
-          <div className={`hero__actions reveal-scale reveal-delay-hero-5 ${contentInView ? 'is-visible' : ''}`}>
-            <a className="button button--primary" href="#projects">
-              View Projects
-            </a>
-            <a className="button button--secondary" href="#contact">
-              Contact Me
-            </a>
+      <div className="portfolio-console" id="developer-console">
+        <div className="portfolio-console__header">
+          <h2>Developer console</h2>
+          <span aria-hidden="true">&gt;_</span>
+        </div>
+        <div className="portfolio-console__profile">
+          <img src={hero.avatar} alt={`Photo of ${hero.name}`} width="72" height="72" />
+          <div>
+            <strong>{hero.name}</strong>
+            {social.github && <a href={social.github} target="_blank" rel="noreferrer">GitHub</a>}
           </div>
         </div>
-
-        <div
-          ref={visualRef}
-          className={`hero__visual reveal-slide-right ${visualInView ? 'is-visible' : ''}`}
-          aria-label="Developer profile summary"
-        >
-          <div className={`profile-panel profile-panel-3d ${visualInView ? 'is-visible' : ''}`}>
-            <img
-              className="profile-panel__avatar"
-              src={hero.avatar}
-              alt={`Photo of ${hero.name}`}
-              width="176"
-              height="176"
-              loading="eager"
-              decoding="async"
-            />
-            <div>
-              <span>{hero.title.split(' at ')[0]}</span>
-              <strong>React + Node.js</strong>
-            </div>
-            <div className="profile-panel__stats">
-              {hero.stats.map((stat) => (
-                <span key={stat}>{stat}</span>
-              ))}
-            </div>
-          </div>
+        <div className="portfolio-console__commands" role="group" aria-label="Developer commands">
+          {Object.keys(commands).map((name) => (
+            <button key={name} type="button" aria-pressed={command === name} onClick={() => setCommand(name)}>
+              {name}
+            </button>
+          ))}
+        </div>
+        <div className="portfolio-console__output" aria-live="polite">
+          <strong><span aria-hidden="true">$ </span>{command}</strong>
+          <p>{commands[command]}</p>
         </div>
       </div>
     </section>
   );
-});
-
-export default Hero;
+}

@@ -1,6 +1,7 @@
 import { memo, useMemo } from 'react';
 import SectionHeading from '../components/SectionHeading.jsx';
 import { useData } from '../context/DataContext.jsx';
+import { featuredProjects } from '../data/portfolioData.js';
 import { useInView } from '../hooks/useInView.js';
 
 const ABOUT_ENTRANCE_DIRECTIONS = [
@@ -31,9 +32,13 @@ const AboutCard = memo(function AboutCard({ card, index }) {
 });
 
 const About = memo(function About() {
-  const { settings } = useData();
+  const { settings, certificates } = useData();
   const { about } = settings;
   const [sectionRef, sectionInView] = useInView({ threshold: 0.1 });
+
+  const milestones = certificates
+    .filter(({ year, title }) => year && title)
+    .sort((first, second) => String(second.year).localeCompare(String(first.year)));
 
   return (
     <section ref={sectionRef} className={`section ${sectionInView ? 'is-visible' : ''}`} id="about" aria-labelledby="about-heading">
@@ -45,6 +50,23 @@ const About = memo(function About() {
         {about.cards.map((card, index) => (
           <AboutCard card={card} index={index} key={card.title} />
         ))}
+      </div>
+      <div className="portfolio-timeline" id="timeline">
+        <h3>Timeline</h3>
+        <ol>
+          <li>
+            <span>Current work</span>
+            <strong>Building full-stack projects</strong>
+            <p>{featuredProjects.map(({ title }) => title).join(' · ')}</p>
+          </li>
+          {milestones.map(({ id, year, title, issuer }) => (
+            <li key={id || title}>
+              <span>{year}</span>
+              <strong>{title}</strong>
+              <p>{issuer}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

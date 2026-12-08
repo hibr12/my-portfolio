@@ -2,7 +2,7 @@ import { memo, useMemo } from 'react';
 import { useData } from '../context/DataContext.jsx';
 import { useInView } from '../hooks/useInView.js';
 import { featuredProjects } from '../data/portfolioData.js';
-import Carousel from '../components/Carousel.jsx';
+import ProjectCard from '../components/ProjectCard.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
 
 const normalizeRepository = (url) => (url ?? '').replace(/\/$/, '').replace(/\.git$/i, '').toLowerCase();
@@ -24,27 +24,38 @@ function getPortfolioProjects(projects) {
       project.demo?.replace(/\/$/, '') === entry.demo)
   ));
 
-  return [...featured, ...otherProjects];
+  return { featured, otherProjects };
 }
 
 const Projects = memo(function Projects() {
   const { projects } = useData();
-  const portfolioProjects = useMemo(() => getPortfolioProjects(projects), [projects]);
+  const { featured, otherProjects } = useMemo(() => getPortfolioProjects(projects), [projects]);
   const [sectionRef, sectionInView] = useInView({ threshold: 0.1 });
 
   return (
     <section
       ref={sectionRef}
-      className={`section section--tinted ${sectionInView ? 'is-visible' : ''}`}
+      className={`section portfolio-projects ${sectionInView ? 'is-visible' : ''}`}
       id="projects"
       aria-labelledby="projects-heading"
     >
       <SectionHeading eyebrow="Projects" title="Selected work">
-        A collection of full-stack and frontend projects that show my progress across React,
-        backend APIs, databases, and responsive interface design.
+        Four projects spanning online learning, internships, physics, and car rentals.
       </SectionHeading>
 
-      <Carousel projects={portfolioProjects} />
+      <div className="projects-grid">
+        {featured.map((project) => <ProjectCard key={project.id || project.github} project={project} />)}
+      </div>
+      {otherProjects.length > 0 && (
+        <details className="portfolio-archive">
+          <summary>More projects</summary>
+          <div className="projects-grid">
+            {otherProjects.map((project) => (
+              <ProjectCard key={project.id || project.github || project.title} project={project} />
+            ))}
+          </div>
+        </details>
+      )}
     </section>
   );
 });
