@@ -12,6 +12,7 @@
   --primary-strong: #889cff;
   --accent: #c5b5ff;
   min-height: 100vh;
+  overflow-x: clip;
   color: var(--text);
   background: radial-gradient(ellipse 52rem 32rem at 80% 6rem, #203058 0%, transparent 75%), var(--bg);
   font: 400 1rem/1.65 "DM Sans", system-ui, sans-serif;
@@ -311,7 +312,7 @@
 
 @media (max-width: 560px) {
   .portfolio-projects .projects-grid, .portfolio-skills .skills-grid { grid-template-columns: 1fr; }
-  .skill-orbit { width: min(100%, 330px); }
+  .skill-orbit { width: min(calc(100% - 1.5rem), 330px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
