@@ -2,7 +2,7 @@ import { memo, useMemo } from 'react';
 import { useData } from '../context/DataContext.jsx';
 import { useInView } from '../hooks/useInView.js';
 import { featuredProjects } from '../data/portfolioData.js';
-import Carousel from '../components/Carousel.jsx';
+import ProjectCard from '../components/ProjectCard.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
 
 const normalizeRepository = (url = '') => url.replace(/\/?$/, '').replace(/\.git$/i, '').toLowerCase();
@@ -44,7 +44,11 @@ const Projects = memo(function Projects() {
         backend APIs, databases, and responsive interface design.
       </SectionHeading>
 
-      <Carousel projects={portfolioProjects} />
+      <div className="projects-grid">
+        {portfolioProjects.map((project, index) => (
+          <ProjectCard key={project.id || project.github} project={project} index={index} />
+        ))}
+      </div>
     </section>
   );
 });
