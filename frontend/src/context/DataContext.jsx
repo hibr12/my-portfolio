@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import api from '../services/api.js';
-import { projects as fallbackProjects, skillGroups as fallbackSkillGroups, certificates as fallbackCertificates } from '../data/portfolioData.js';
+import { projects as fallbackProjects, skillGroups as fallbackSkillGroups, certificates as fallbackCertificates, additionalCertificates } from '../data/portfolioData.js';
 
 const DataContext = createContext(null);
 
@@ -95,7 +95,16 @@ export function DataProvider({ children }) {
       }
 
       if (certsRes.status === 'fulfilled' && certsRes.value?.data?.length > 0) {
-        setCertificates(certsRes.value.data);
+        const savedCertificates = certsRes.value.data;
+        const additionalTitles = new Set(additionalCertificates.map(({ title }) => title.toLowerCase()));
+        const addedCertificates = additionalCertificates.map((certificate) => {
+          const saved = savedCertificates.find(({ title }) => title?.trim().toLowerCase() === certificate.title.toLowerCase());
+          return saved ? { ...certificate, ...saved, image: saved.image || certificate.image } : certificate;
+        });
+        setCertificates([
+          ...addedCertificates,
+          ...savedCertificates.filter(({ title }) => !additionalTitles.has(title?.trim().toLowerCase())),
+        ]);
       } else if (certsRes.status === 'rejected') {
         hasAnyError = true;
         console.warn('Failed to load certificates:', certsRes.reason);

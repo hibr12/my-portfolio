@@ -92,7 +92,25 @@ export const skillGroups = [
   },
 ];
 
+export const additionalCertificates = [
+  {
+    title: 'OpenAI DevDay Community Hackathon — Second Place',
+    issuer: 'OpenAI / Codex',
+    year: '2026',
+    issuedOn: '2026-10-24',
+    description: 'Awarded second place for GetLeads at the OpenAI DevDay Community Hackathon in Bahir Dar, Ethiopia.',
+  },
+  {
+    title: 'Networking Basics',
+    issuer: 'Cisco Networking Academy',
+    year: '2026',
+    issuedOn: '2026-05-21',
+    image: '/assets/image/networking-basics.webp',
+  },
+];
+
 export const certificates = [
+  ...additionalCertificates,
   {
     title: 'React Fundamentals Course Completion',
     issuer: 'Bit-career Development Center',

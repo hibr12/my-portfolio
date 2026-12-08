@@ -3,6 +3,11 @@ import SectionHeading from '../components/SectionHeading.jsx';
 import { useData } from '../context/DataContext.jsx';
 import { useInView } from '../hooks/useInView.js';
 
+const certificateDate = new Intl.DateTimeFormat('en', {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+});
+
 const CERT_ENTRANCE_DIRECTIONS = [
   'reveal-slide-left',
   'reveal-slide-right',
@@ -25,12 +30,19 @@ const CertificateCard = memo(function CertificateCard({ certificate, index, onSe
       className={`card certificate-card certificate-card-3d ${directionClass} reveal-delay-${index + 1} ${isInView ? 'is-visible' : ''}`}
       key={certificate.id || certificate.title}
     >
-      <span>{certificate.year}</span>
+      <span>
+        {certificate.issuedOn ? (
+          <time dateTime={certificate.issuedOn}>{certificateDate.format(new Date(certificate.issuedOn))}</time>
+        ) : certificate.year}
+      </span>
       <h3>{certificate.title}</h3>
       <p>{certificate.issuer}</p>
-      <button type="button" onClick={() => onSelect(certificate)}>
-        View Certificate
-      </button>
+      {certificate.description && <p>{certificate.description}</p>}
+      {certificate.image && (
+        <button type="button" onClick={() => onSelect(certificate)}>
+          View Certificate
+        </button>
+      )}
     </article>
   );
 });
@@ -58,7 +70,7 @@ const Certificates = memo(function Certificates() {
   return (
     <section ref={sectionRef} className={`section section--tinted ${sectionInView ? 'is-visible' : ''}`} id="certificates" aria-labelledby="certificates-heading">
       <SectionHeading eyebrow="Certificates" title="Learning milestones">
-        Courses and certificates that support my foundation in web development and mobile app development.
+        Course completions and awards from my work in software development and networking.
       </SectionHeading>
 
       <div className="certificates-grid perspective-container">
