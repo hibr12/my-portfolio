@@ -98,6 +98,7 @@ export const additionalCertificates = [
     issuer: 'OpenAI / Codex',
     year: '2026',
     issuedOn: '2026-10-24',
+    image: '/assets/image/openai-devday-codex.jpg',
     description: 'Awarded second place for GetLeads at the OpenAI DevDay Community Hackathon in Bahir Dar, Ethiopia.',
   },
   {
