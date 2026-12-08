@@ -38,7 +38,7 @@ const SkillCard = memo(function SkillCard({ group, index }) {
 const Skills = memo(function Skills() {
   const { skillGroups } = useData();
   const [paused, setPaused] = useState(false);
-  const skillCount = new Set(skillGroups.flatMap(({ skills }) => skills)).size;
+  const skills = [...new Set(skillGroups.flatMap((group) => group.skills))];
   const [sectionRef, sectionInView] = useInView({ threshold: 0.1 });
 
   return (
@@ -48,14 +48,22 @@ const Skills = memo(function Skills() {
       </SectionHeading>
 
       <div className="portfolio-skills">
-        {skillGroups.length > 0 && (
+        {skills.length > 0 && (
           <div className="skill-orbit">
             <div className="skill-orbit__diagram">
-              <div className="skill-orbit__center"><strong>{skillCount}</strong><span>tools &amp; technologies</span></div>
+              <div className="skill-orbit__center"><strong>{skills.length}</strong><span>tools &amp; technologies</span></div>
               <div className="skill-orbit__track" data-paused={paused} aria-hidden="true">
-                {skillGroups.map((group, index) => (
-                  <span key={group.id || group.title} style={{ '--angle': `${360 * index / skillGroups.length}deg` }} />
-                ))}
+                {skills.map((skill, index) => {
+                  const angle = 2 * Math.PI * index / skills.length;
+                  return (
+                    <span key={skill} style={{
+                      left: `${50 + 50 * Math.cos(angle)}%`,
+                      top: `${50 + 50 * Math.sin(angle)}%`,
+                    }}>
+                      <span>{skill}</span>
+                    </span>
+                  );
+                })}
               </div>
             </div>
             <button className="skill-orbit__toggle" type="button" onClick={() => setPaused((value) => !value)}>

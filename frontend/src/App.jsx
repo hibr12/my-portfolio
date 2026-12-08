@@ -1,7 +1,6 @@
-import { lazy, Suspense, useEffect, useState, useMemo } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { initAnalytics } from './hooks/useAnalytics.js';
-import LoadingScreen from './components/LoadingScreen.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 
 const About = lazy(() => import('./pages/About.jsx'));
@@ -27,49 +26,6 @@ const CertificatesAdmin = lazy(() => import('./pages/admin/CertificatesAdmin.jsx
 const MessagesAdmin = lazy(() => import('./pages/admin/MessagesAdmin.jsx'));
 const AnalyticsAdmin = lazy(() => import('./pages/admin/AnalyticsAdmin.jsx'));
 const SettingsAdmin = lazy(() => import('./pages/admin/SettingsAdmin.jsx'));
-
-function SectionFallback({ name }) {
-  return (
-    <section className="section" aria-label={`Loading ${name}...`}>
-      <div className="section-loading" role="status">
-        <div className="section-loading__spinner" />
-        <p style={{ color: 'var(--muted)', fontWeight: 700 }}>Loading {name}...</p>
-      </div>
-    </section>
-  );
-}
-
-function HeroFallback() {
-  return (
-    <section className="hero section hero--fullwidth" aria-label="Loading hero...">
-      <div className="hero__workspace-bg" aria-hidden="true" />
-      <div className="hero__overlay">
-        <div className="hero__content">
-          <p className="eyebrow">Hello, I am</p>
-          <h1 className="hero-skeleton">Loading...</h1>
-          <h2 className="hero-skeleton">Loading...</h2>
-          <p className="hero-skeleton">Loading bio...</p>
-          <div className="hero__actions">
-            <div className="hero-skeleton button-skeleton" />
-            <div className="hero-skeleton button-skeleton" />
-          </div>
-        </div>
-        <div className="hero__visual">
-          <div className="profile-panel">
-            <div className="hero-skeleton avatar-skeleton" />
-            <div className="hero-skeleton text-skeleton" />
-            <div className="hero-skeleton text-skeleton" />
-            <div className="profile-panel__stats">
-              <span className="hero-skeleton stat-skeleton" />
-              <span className="hero-skeleton stat-skeleton" />
-              <span className="hero-skeleton stat-skeleton" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function NavbarFallback() {
   return (
@@ -122,6 +78,49 @@ function SeoUpdater() {
   return null;
 }
 
+const publicSections = [Hero, About, Projects, Skills, Certificates, Contact];
+
+function PublicSections() {
+  const mainRef = useRef(null);
+
+  useEffect(() => {
+    const main = mainRef.current;
+    let observer;
+
+    function scrollToHash() {
+      observer?.disconnect();
+      const id = window.location.hash.slice(1);
+      if (!id || document.getElementById(id)) return;
+
+      observer = new MutationObserver(() => {
+        const section = document.getElementById(id);
+        if (!section) return;
+        observer.disconnect();
+        section.scrollIntoView({ behavior: 'instant' });
+      });
+      observer.observe(main, { childList: true, subtree: true });
+    }
+
+    scrollToHash();
+    window.addEventListener('hashchange', scrollToHash);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('hashchange', scrollToHash);
+    };
+  }, []);
+
+  return (
+    <main id="main-content" ref={mainRef}>
+      {publicSections.reduceRight((following, Section) => (
+        <Suspense fallback={null}>
+          <Section />
+          {following}
+        </Suspense>
+      ), null)}
+    </main>
+  );
+}
+
 function Portfolio() {
   const { theme, toggleTheme } = useTheme();
 
@@ -134,26 +133,7 @@ function Portfolio() {
       <Suspense fallback={<NavbarFallback />}>
         <Navbar theme={theme} onToggleTheme={toggleTheme} />
       </Suspense>
-      <main id="main-content" role="main">
-        <Suspense fallback={<HeroFallback />}>
-          <Hero />
-        </Suspense>
-        <Suspense fallback={<SectionFallback name="About" />}>
-          <About />
-        </Suspense>
-        <Suspense fallback={<SectionFallback name="Projects" />}>
-          <Projects />
-        </Suspense>
-        <Suspense fallback={<SectionFallback name="Skills" />}>
-          <Skills />
-        </Suspense>
-        <Suspense fallback={<SectionFallback name="Certificates" />}>
-          <Certificates />
-        </Suspense>
-        <Suspense fallback={<SectionFallback name="Contact" />}>
-          <Contact />
-        </Suspense>
-      </main>
+      <PublicSections />
       <Suspense fallback={<FooterFallback />}>
         <Footer />
       </Suspense>
@@ -183,7 +163,6 @@ function App() {
       <ThemeProvider>
         <DataProvider>
           <AuthProvider>
-            <LoadingScreen />
             <AnalyticsInit />
             <ErrorBoundary>
               <Suspense fallback={<AdminFallback />}>

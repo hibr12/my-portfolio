@@ -124,6 +124,7 @@
 }
 
 .portfolio-console__commands button,
+.portfolio-console__prompt button,
 .skill-orbit__toggle {
   border: 1px solid var(--line);
   border-radius: 0.45rem;
@@ -151,6 +152,31 @@
 .portfolio-console__output strong { color: var(--accent); }
 .portfolio-console__output p { color: var(--muted); margin: 0.3rem 0 0; }
 
+.portfolio-console__prompt {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 1.22rem;
+  border-top: 1px solid var(--line);
+  font: 500 0.83rem var(--mono-font);
+  color: var(--primary);
+}
+
+.portfolio-console__prompt input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 0.45rem;
+  color: var(--text);
+}
+
+.portfolio-site :is(.section, .section-heading) {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
 .portfolio-site .section:not(.portfolio-hero) { border-top: 1px solid var(--line); }
 .portfolio-site .section-heading h2 { font-size: clamp(2.4rem, 5vw, 4.3rem); }
 .portfolio-site .section-heading > p:last-child { color: var(--muted); max-width: 64ch; }
@@ -160,6 +186,42 @@
 .portfolio-projects .project-card__image { height: auto; aspect-ratio: 16 / 9; border-radius: 0; }
 .portfolio-projects .project-card__content { padding: clamp(1rem, 3vw, 1.55rem); }
 .portfolio-projects .project-card__summary h3 { margin: 0 0 0.6rem; font-size: clamp(1.4rem, 3vw, 2rem); }
+
+.project-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 clamp(1rem, 4vw, 2rem);
+  border-left: 1px solid var(--line);
+}
+
+.project-timeline li {
+  position: relative;
+  display: grid;
+  gap: 0.7rem;
+  margin-bottom: 1.8rem;
+}
+
+.project-timeline li::before {
+  content: "";
+  position: absolute;
+  top: 0.33rem;
+  left: calc(-1 * clamp(1rem, 4vw, 2rem) - 0.29rem);
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.project-timeline time { color: var(--primary); font: 500 0.8rem var(--mono-font); }
+
+@media (min-width: 750px) {
+  .project-timeline .project-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+  .project-timeline .project-card__image { height: 100%; aspect-ratio: auto; }
+  .project-timeline .project-card__image img { min-height: 235px; }
+}
 
 .portfolio-archive { margin-top: 1.6rem; }
 .portfolio-archive summary { cursor: pointer; color: var(--primary); font: 500 0.9rem var(--mono-font); }
@@ -173,7 +235,7 @@
   justify-items: center;
   gap: 1.25rem;
   margin-inline: auto;
-  width: min(100%, 360px);
+  width: min(100%, 410px);
 }
 
 .skill-orbit__diagram {
@@ -199,26 +261,28 @@
   animation: skill-orbit-rotate 28s linear infinite;
 }
 
-.skill-orbit__track span {
+.skill-orbit__track > span {
   position: absolute;
-  inset: 0;
-  transform: rotate(var(--angle));
-}
-
-.skill-orbit__track span::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 0.68rem;
-  height: 0.68rem;
   transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 18px var(--accent);
 }
 
-.skill-orbit__track[data-paused="true"] { animation-play-state: paused; }
+.skill-orbit__track > span > span {
+  display: block;
+  padding: 0.24rem 0.46rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-strong);
+  color: var(--text);
+  white-space: nowrap;
+  font: 500 clamp(0.62rem, 1.4vw, 0.75rem) var(--mono-font);
+  animation: skill-orbit-rotate 28s linear infinite reverse;
+}
+
+.skill-orbit__track[data-paused="true"],
+.skill-orbit__track[data-paused="true"] > span > span {
+  animation-play-state: paused;
+}
+
 @keyframes skill-orbit-rotate { to { transform: rotate(1turn); } }
 
 .portfolio-timeline { margin-top: clamp(3rem, 7vw, 6rem); }
@@ -247,10 +311,10 @@
 
 @media (max-width: 560px) {
   .portfolio-projects .projects-grid, .portfolio-skills .skills-grid { grid-template-columns: 1fr; }
-  .skill-orbit { width: min(100%, 270px); }
+  .skill-orbit { width: min(100%, 330px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skill-orbit__track { animation: none; }
+  .skill-orbit__track, .skill-orbit__track > span > span { animation: none; }
   .skill-orbit__toggle { display: none; }
 }

@@ -1,6 +1,7 @@
 export const featuredProjects = [
   {
     title: 'EduLearn',
+    repositoryCreated: '2026-05-05',
     description: 'An online learning platform where students take courses and quizzes, track progress, and earn certificates. Instructors publish lessons and admins review courses.',
     technologies: ['React', 'Node.js', 'Prisma', 'PostgreSQL'],
     github: 'https://github.com/hibr12/e-learning-2',
@@ -9,6 +10,7 @@ export const featuredProjects = [
   },
   {
     title: 'Intern Finder',
+    repositoryCreated: '2026-12-06',
     description: 'An internship platform where students browse opportunities and track applications, employers post openings and review candidates, and universities manage announcements.',
     technologies: ['React', 'Node.js', 'Express', 'MongoDB'],
     github: 'https://github.com/hibr12/intern__finder',
@@ -17,6 +19,7 @@ export const featuredProjects = [
   },
   {
     title: 'Physics Simulation Lab',
+    repositoryCreated: '2026-05-09',
     description: 'An interactive physics sandbox for exploring how force, mass, friction, and gravity affect motion, with real-time trajectories and velocity vectors.',
     technologies: ['HTML', 'CSS', 'JavaScript', 'Canvas'],
     github: 'https://github.com/hibr12/physics-simulation-lab',
@@ -25,6 +28,7 @@ export const featuredProjects = [
   },
   {
     title: 'Abay Car Rentals',
+    repositoryCreated: '2026-07-21',
     description: 'A car rental website where customers browse vehicles and manage bookings, with an admin dashboard for managing the fleet and reservations.',
     technologies: ['React', 'Laravel', 'PostgreSQL'],
     github: 'https://github.com/hibr12/car-rental-system-website',
