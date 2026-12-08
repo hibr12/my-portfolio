@@ -1,18 +1,14 @@
 import { memo, useCallback, useMemo } from 'react';
 
 const ProjectCard = memo(function ProjectCard({ project, index = 0 }) {
-  const openGithub = useCallback((event) => {
-    if (event.target.closest('a')) return;
-
+  const openGithub = useCallback(() => {
     window.open(project.github, '_blank', 'noopener,noreferrer');
   }, [project.github]);
 
   const handleKeyDown = useCallback((event) => {
-    if (event.target !== event.currentTarget) return;
-
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      openGithub(event);
+      openGithub();
     }
   }, [openGithub]);
 
@@ -66,6 +62,7 @@ const ProjectCard = memo(function ProjectCard({ project, index = 0 }) {
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={(e) => window.open(project.github, '_blank', 'noopener,noreferrer')}
           >
             GitHub
           </a>

@@ -1,38 +1,3 @@
-export const featuredProjects = [
-  {
-    title: 'EduLearn',
-    description: 'An online learning platform where students take courses and quizzes, track progress, and earn certificates. Instructors publish lessons and admins review courses.',
-    technologies: ['React', 'Node.js', 'Prisma', 'PostgreSQL'],
-    github: 'https://github.com/hibr12/e-learning-2',
-    demo: 'https://e-learning-2-livid.vercel.app',
-    image: '/assets/image/edulearn.webp',
-  },
-  {
-    title: 'Intern Finder',
-    description: 'An internship platform where students browse opportunities and track applications, employers post openings and review candidates, and universities manage announcements.',
-    technologies: ['React', 'Node.js', 'Express', 'MongoDB'],
-    github: 'https://github.com/hibr12/intern__finder',
-    demo: 'https://intern-finder-gsrd.vercel.app',
-    image: '/assets/image/intern-finder.webp',
-  },
-  {
-    title: 'Physics Simulation Lab',
-    description: 'An interactive physics sandbox for exploring how force, mass, friction, and gravity affect motion, with real-time trajectories and velocity vectors.',
-    technologies: ['HTML', 'CSS', 'JavaScript', 'Canvas'],
-    github: 'https://github.com/hibr12/physics-simulation-lab',
-    demo: 'https://physics-simulation-lab.vercel.app',
-    image: '/assets/image/physics-lab.webp',
-  },
-  {
-    title: 'Abay Car Rentals',
-    description: 'A car rental website where customers browse vehicles and manage bookings, with an admin dashboard for managing the fleet and reservations.',
-    technologies: ['React', 'Laravel', 'PostgreSQL'],
-    github: 'https://github.com/hibr12/car-rental-system-website',
-    demo: 'https://frontend-snowy-ten-96.vercel.app',
-    image: '/assets/image/abay-car-rentals.webp',
-  },
-];
-
 export const projects = [
   {
     title: 'Memory Game',
@@ -59,6 +24,14 @@ export const projects = [
     github: 'https://github.com/hibr12/calculator-app.git',
     demo: 'https://cpu-scheduling-and-bankers-algorith.vercel.app',
     image: '/assets/image/calculator.png',
+  },
+  {
+    title: 'E-learning UI',
+    description: 'Responsive e-learning frontend with course filtering, reusable cards, and layout design.',
+    technologies: ['React', 'CSS', 'JavaScript'],
+    github: 'https://github.com/hibr12/e-learning-platform-hibrlearn.git',
+    demo: 'https://e-learning-2-livid.vercel.app',
+    image: '/assets/image/e-learning.png',
   },
   {
     title: 'My Portfolio Website',
