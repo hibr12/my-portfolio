@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import api from '../services/api.js';
-import { projects as fallbackProjects, skillGroups as fallbackSkillGroups, certificates as fallbackCertificates, additionalCertificates } from '../data/portfolioData.js';
+import { useLocation } from 'react-router-dom';
+import { featuredProjects, projects as fallbackProjects, skillGroups as fallbackSkillGroups, certificates as fallbackCertificates, additionalCertificates } from '../data/portfolioData.js';
 
 const DataContext = createContext(null);
 
@@ -54,8 +55,9 @@ const defaultSettings = {
 };
 
 export function DataProvider({ children }) {
+  const isPublicPage = useLocation().pathname === '/';
   const [settings, setSettings] = useState(defaultSettings);
-  const [projects, setProjects] = useState(fallbackProjects);
+  const [projects, setProjects] = useState([...featuredProjects.map((project) => ({ ...project, featured: true })), ...fallbackProjects]);
   const [skillGroups, setSkillGroups] = useState(fallbackSkillGroups);
   const [certificates, setCertificates] = useState(fallbackCertificates);
   const [loading, setLoading] = useState(true);
@@ -80,31 +82,25 @@ export function DataProvider({ children }) {
         console.warn('Failed to load settings:', settingsRes.reason);
       }
 
-      if (projectsRes.status === 'fulfilled' && projectsRes.value?.data?.length > 0) {
+      if (projectsRes.status === 'fulfilled' && Array.isArray(projectsRes.value?.data)) {
         setProjects(projectsRes.value.data);
       } else if (projectsRes.status === 'rejected') {
         hasAnyError = true;
         console.warn('Failed to load projects:', projectsRes.reason);
       }
 
-      if (skillsRes.status === 'fulfilled' && skillsRes.value?.data?.length > 0) {
+      if (skillsRes.status === 'fulfilled' && Array.isArray(skillsRes.value?.data)) {
         setSkillGroups(skillsRes.value.data);
       } else if (skillsRes.status === 'rejected') {
         hasAnyError = true;
         console.warn('Failed to load skills:', skillsRes.reason);
       }
 
-      if (certsRes.status === 'fulfilled' && certsRes.value?.data?.length > 0) {
-        const savedCertificates = certsRes.value.data;
-        const additionalTitles = new Set(additionalCertificates.map(({ title }) => title.toLowerCase()));
-        const addedCertificates = additionalCertificates.map((certificate) => {
-          const saved = savedCertificates.find(({ title }) => title?.trim().toLowerCase() === certificate.title.toLowerCase());
-          return saved ? { ...certificate, ...saved, image: saved.image || certificate.image } : certificate;
-        });
-        setCertificates([
-          ...addedCertificates,
-          ...savedCertificates.filter(({ title }) => !additionalTitles.has(title?.trim().toLowerCase())),
-        ]);
+      if (certsRes.status === 'fulfilled' && Array.isArray(certsRes.value?.data)) {
+        setCertificates(certsRes.value.data.map((saved) => {
+          const metadata = additionalCertificates.find(({ title }) => title.toLowerCase() === saved.title?.trim().toLowerCase());
+          return { ...metadata, ...saved };
+        }));
       } else if (certsRes.status === 'rejected') {
         hasAnyError = true;
         console.warn('Failed to load certificates:', certsRes.reason);
@@ -121,7 +117,8 @@ export function DataProvider({ children }) {
     }
   }, []);
 
-  useEffect(() => { loadAll(); }, [loadAll]);
+  // Refresh saved content when returning from the admin dashboard.
+  useEffect(() => { loadAll(); }, [loadAll, isPublicPage]);
 
   const value = useMemo(
     () => ({ settings, projects, skillGroups, certificates, loading, error, retry: loadAll }),

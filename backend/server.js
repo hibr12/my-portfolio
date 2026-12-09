@@ -12,6 +12,8 @@ import connectDB from './config/db.js';
 import logger from './utils/logger.js';
 import emailService from './utils/email.js';
 import errorHandler from './middleware/errorHandler.js';
+import { health } from './controllers/healthController.js';
+import { getUpload } from './controllers/uploadController.js';
 
 import authRoutes from './routes/auth.js';
 import projectRoutes from './routes/projects.js';
@@ -26,6 +28,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 const app = express();
+// Render terminates TLS and forwards the client IP through its reverse proxy.
+app.set('trust proxy', 1);
 
 app.use(helmet({
   contentSecurityPolicy: {
@@ -53,7 +57,7 @@ app.use(cors({
     if (!origin || allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
-      callback(new Error('Not allowed by CORS'));
+      callback(null, false);
     }
   },
   credentials: true,
@@ -66,6 +70,9 @@ app.use(morgan(env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
+
+// Readiness checks must test PostgreSQL and remain outside the public API limiter.
+app.get('/api/health', health);
 
 app.use(
   '/api',
@@ -80,6 +87,7 @@ app.use(
 
 mkdirSync(join(__dirname, 'uploads'), { recursive: true });
 
+app.get('/uploads/:filename', getUpload);
 app.use('/uploads', express.static(join(__dirname, 'uploads'), {
   maxAge: '7d',
   etag: true,
@@ -95,33 +103,6 @@ app.use('/api/analytics', analyticsRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/upload', uploadRoutes);
 
-app.get('/api/health', (req, res) => {
-  res.json({
-    success: true,
-    message: 'Server is running',
-    timestamp: new Date().toISOString(),
-    uptime: process.uptime(),
-  });
-});
-
-app.use('/api/*', (req, res) => {
-  res.status(404).json({ success: false, message: 'API endpoint not found' });
-});
-
-app.use(errorHandler);
-
-process.on('unhandledRejection', (reason, promise) => {
-  logger.error('Unhandled Rejection:', reason);
-});
-
-process.on('uncaughtException', (error) => {
-  logger.error('Uncaught Exception:', error);
-  process.exit(1);
-});
-
-
-
-// 1. Root route placed BEFORE error handling & 404 catches
 app.get('/', (req, res) => {
   res.send('Portfolio API Server is Running');
 });

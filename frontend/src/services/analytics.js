@@ -1,3 +1,5 @@
+import { API_BASE } from './config.js';
+
 const VISITOR_ID_KEY = 'portfolio_visitor_id';
 const SESSION_START_KEY = 'portfolio_session_start';
 
@@ -113,12 +115,9 @@ class AnalyticsTracker {
       events,
     };
 
-    const isDev = import.meta.env.DEV || import.meta.env.MODE !== 'production';
-    const API_BASE = isDev ? '/api' : (import.meta.env.VITE_API_URL || 'http://localhost:5000/api');
-
     try {
       if (sync && navigator.sendBeacon) {
-        navigator.sendBeacon(`${API_BASE}/analytics`, JSON.stringify(payload));
+        navigator.sendBeacon(`${API_BASE}/analytics`, new Blob([JSON.stringify(payload)], { type: 'application/json' }));
       } else {
         await fetch(`${API_BASE}/analytics`, {
           method: 'POST',

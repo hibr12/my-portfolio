@@ -19,6 +19,15 @@ model User {
   @@map("users")
 }
 
+model StoredFile {
+  filename  String   @id @db.VarChar(255)
+  data      Bytes
+  mimeType  String   @map("mime_type") @db.VarChar(100)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("stored_files")
+}
+
 model Project {
   id           Int      @id @default(autoincrement())
   title        String   @db.VarChar(200)

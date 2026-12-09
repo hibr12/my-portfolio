@@ -1,25 +1,4 @@
-function getApiBase() {
-  if (typeof window !== 'undefined') {
-    const hostname = window.location.hostname;
-    const isLocalhost = hostname === 'localhost' || hostname === '127.0.0.1';
-    const isVercel = hostname.endsWith('.vercel.app');
-
-    if (isLocalhost) {
-      return '/api';
-    }
-
-    if (isVercel) {
-      if (import.meta.env.VITE_API_URL) {
-        return import.meta.env.VITE_API_URL;
-      }
-      console.warn('VITE_API_URL not set. API calls will fail on Vercel. Set VITE_API_URL to your Render backend URL (e.g., https://portfolio-backend.onrender.com/api)');
-    }
-  }
-  return import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-}
-
-const API_BASE = getApiBase();
-const API_TIMEOUT = 5000; // 5 second timeout
+import { API_BASE, API_TIMEOUT } from './config.js';
 
 class ApiService {
   constructor() {
@@ -61,8 +40,6 @@ class ApiService {
         signal: controller.signal,
       });
 
-      clearTimeout(timeoutId);
-
       if (response.status === 204) {
         return { success: true };
       }
@@ -100,13 +77,14 @@ class ApiService {
 
       return data;
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error.name === 'AbortError') {
-        const timeoutError = new Error('Request timeout');
+        const timeoutError = new Error('The server is taking longer than expected. Please try again.');
         timeoutError.status = 408;
         throw timeoutError;
       }
       throw error;
+    } finally {
+      clearTimeout(timeoutId);
     }
   }
 

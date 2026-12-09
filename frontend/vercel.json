@@ -1,7 +1,15 @@
 {
   "rewrites": [
     {
-      "source": "/((?!assets/).*)",
+      "source": "/api/:path*",
+      "destination": "https://my-portfolio-dglf.onrender.com/api/:path*"
+    },
+    {
+      "source": "/uploads/:path*",
+      "destination": "https://my-portfolio-dglf.onrender.com/uploads/:path*"
+    },
+    {
+      "source": "/((?!assets/|api/|uploads/).*)",
       "destination": "/index.html"
     }
   ],

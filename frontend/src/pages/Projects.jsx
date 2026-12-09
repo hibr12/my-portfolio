@@ -14,23 +14,13 @@ const projectMonth = new Intl.DateTimeFormat('en', {
 const normalizeRepository = (url) => (url ?? '').replace(/\/$/, '').replace(/\.git$/i, '').toLowerCase();
 
 function getPortfolioProjects(projects) {
-  const featured = featuredProjects.map((entry) => {
-    const saved = projects.find((project) => normalizeRepository(project.github) === entry.github);
-    return saved ? {
-      ...entry,
-      ...saved,
-      demo: saved.demo || entry.demo,
-      image: saved.image || entry.image,
-    } : entry;
+  const enriched = projects.map((project) => {
+    const metadata = featuredProjects.find((entry) => normalizeRepository(project.github) === entry.github);
+    return { ...metadata, ...project, repositoryCreated: metadata?.repositoryCreated || project.createdAt?.slice(0, 10) };
   });
-
-  const otherProjects = projects.filter((project) => !featuredProjects.some((entry) =>
-    normalizeRepository(project.github) === entry.github ||
-    (project.title === 'E-learning UI' &&
-      project.demo?.replace(/\/$/, '') === entry.demo)
-  ));
-
-  featured.sort((first, second) => second.repositoryCreated.localeCompare(first.repositoryCreated));
+  const featured = enriched.filter((project) => project.featured);
+  const otherProjects = enriched.filter((project) => !project.featured);
+  featured.sort((first, second) => (second.repositoryCreated || '').localeCompare(first.repositoryCreated || ''));
   return { featured, otherProjects };
 }
 
@@ -47,15 +37,15 @@ const Projects = memo(function Projects() {
       aria-labelledby="projects-heading"
     >
       <SectionHeading eyebrow="Projects" title="Project timeline">
-        Four featured projects, ordered by the month their GitHub repositories were created.
+        Selected projects from my work in web and application development.
       </SectionHeading>
 
       <ol className="project-timeline">
         {featured.map((project) => (
           <li key={project.id || project.github}>
-            <time dateTime={project.repositoryCreated}>
+            {project.repositoryCreated && <time dateTime={project.repositoryCreated}>
               {projectMonth.format(new Date(project.repositoryCreated))}
-            </time>
+            </time>}
             <ProjectCard project={project} />
           </li>
         ))}

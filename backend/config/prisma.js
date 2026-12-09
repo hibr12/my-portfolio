@@ -1,13 +1,11 @@
 import { PrismaClient } from '@prisma/client';
 import { PrismaNeon } from '@prisma/adapter-neon';
-import { neonConfig } from '@neondatabase/serverless';
-
-neonConfig.fetchConnectionCache = true;
+import env from './env.js';
 
 const globalForPrisma = globalThis;
 
 function createPrismaClient() {
-  const adapter = new PrismaNeon({ connectionString: process.env.DATABASE_URL });
+  const adapter = new PrismaNeon({ connectionString: env.DATABASE_URL, connectionTimeoutMillis: 10000 });
   
   const client = new PrismaClient({ 
     adapter,

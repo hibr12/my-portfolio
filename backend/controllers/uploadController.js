@@ -1,21 +1,11 @@
 import multer from 'multer';
-import { fileURLToPath } from 'url';
-import { dirname, join, extname } from 'path';
+import { randomUUID } from 'node:crypto';
+import prisma from '../config/prisma.js';
 import ApiError from '../utils/ApiError.js';
 import ApiResponse from '../utils/ApiResponse.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, join(__dirname, '..', 'uploads'));
-  },
-  filename: (req, file, cb) => {
-    const uniqueSuffix = `${Date.now()}-${Math.round(Math.random() * 1e9)}`;
-    cb(null, `${uniqueSuffix}${extname(file.originalname)}`);
-  },
-});
+const storage = multer.memoryStorage();
+const extensions = { 'image/jpeg': 'jpg', 'image/jpg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/webp': 'webp', 'application/pdf': 'pdf' };
 
 const fileFilter = (req, file, cb) => {
   const allowed = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp', 'application/pdf'];
@@ -37,12 +27,27 @@ export const uploadSingle = (fieldName) => upload.single(fieldName);
 export const handleUpload = async (req, res, next) => {
   try {
     if (!req.file) throw ApiError.badRequest('No file uploaded');
+    const filename = `${randomUUID()}.${extensions[req.file.mimetype]}`;
+    await prisma.storedFile.create({ data: {
+      filename, data: req.file.buffer, mimeType: req.file.mimetype,
+    } });
     return ApiResponse.created(res, {
-      url: `/uploads/${req.file.filename}`,
-      filename: req.file.filename,
+      url: `/uploads/${filename}`,
+      filename,
       size: req.file.size,
       mimetype: req.file.mimetype,
     }, 'File uploaded');
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getUpload = async (req, res, next) => {
+  try {
+    const file = await prisma.storedFile.findUnique({ where: { filename: req.params.filename } });
+    if (!file) return next(); // Continue to legacy disk uploads, if present.
+    res.set('Cache-Control', 'public, max-age=604800, immutable');
+    res.type(file.mimeType).send(Buffer.from(file.data));
   } catch (error) {
     next(error);
   }

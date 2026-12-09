@@ -5,6 +5,7 @@ const connectDB = async () => {
   while (retries > 0) {
     try {
       await prisma.$connect();
+      await prisma.$queryRaw`SELECT 1`;
       console.log('PostgreSQL connected via Prisma');
       return;
     } catch (error) {
