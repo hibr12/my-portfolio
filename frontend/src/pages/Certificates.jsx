@@ -21,6 +21,8 @@ const Certificates = memo(function Certificates() {
   const [sectionRef, sectionInView] = useInView({ threshold: 0.1 });
   const viewport = useRef(null);
   const dialog = useRef(null);
+  const pauseControl = useRef(null);
+  const touchingTimeline = useRef(false);
   const milestones = useMemo(() => [...certificates].sort((first, second) =>
     (second.issuedOn || second.year || '').localeCompare(first.issuedOn || first.year || '')
   ), [certificates]);
@@ -36,7 +38,7 @@ const Certificates = memo(function Certificates() {
       if (!entry.isIntersecting) return;
 
       timer = setInterval(() => {
-        if (reducedMotion.matches || track.matches(':focus-within') ||
+        if (reducedMotion.matches || touchingTimeline.current || track.querySelector(':focus-visible') ||
             (hoverAvailable.matches && track.matches(':hover'))) return;
         const end = track.scrollWidth - track.clientWidth;
         if (end > 0) track.scrollLeft = track.scrollLeft >= end - 1 ? 0 : track.scrollLeft + 1;
@@ -65,6 +67,7 @@ const Certificates = memo(function Certificates() {
             type="button"
             className="certificate-timeline__toggle"
             aria-controls="certificate-timeline"
+            ref={pauseControl}
             onClick={() => setPaused(!paused)}
           >
             {paused ? 'Resume timeline' : 'Pause timeline'}
@@ -74,8 +77,10 @@ const Certificates = memo(function Certificates() {
             id="certificate-timeline"
             ref={viewport}
             onPointerDown={(event) => {
-              if (event.pointerType === 'touch') setPaused(true);
+              if (event.pointerType === 'touch') touchingTimeline.current = true;
             }}
+            onPointerUp={() => { touchingTimeline.current = false; }}
+            onPointerCancel={() => { touchingTimeline.current = false; }}
           >
             <ol className="certificate-timeline__track" aria-label="Certificates, newest first">
               {milestones.map((certificate) => (
@@ -106,7 +111,12 @@ const Certificates = memo(function Certificates() {
         className="certificate-details"
         ref={dialog}
         aria-labelledby="certificate-details-title"
-        onClose={() => setActiveCertificate(null)}
+        onClose={() => {
+          setActiveCertificate(null);
+          if (viewport.current?.querySelector(':focus-visible') && pauseControl.current?.getClientRects().length) {
+            pauseControl.current.focus({ preventScroll: true });
+          }
+        }}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialog.current.close();
         }}
