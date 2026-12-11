@@ -7,6 +7,7 @@ import About from './pages/About.jsx';
 import Certificates from './pages/Certificates.jsx';
 import Contact from './pages/Contact.jsx';
 import Footer from './components/Footer.jsx';
+import PortfolioChat from './components/PortfolioChat.jsx';
 import Hero from './pages/Hero.jsx';
 import Navbar from './components/Navbar.jsx';
 import Projects from './pages/Projects.jsx';
@@ -67,6 +68,7 @@ function Portfolio() {
         <Contact />
       </main>
       <Footer />
+      <PortfolioChat />
     </div>
   );
 }

@@ -375,3 +375,37 @@
   .skill-orbit__track, .skill-orbit__track > span > button { animation: none; }
   .skill-orbit__toggle { display: none; }
 }
+
+.portfolio-chat {
+  position: fixed;
+  inset: auto 1rem 1rem auto;
+  z-index: 19;
+}
+
+.portfolio-chat__panel {
+  position: absolute;
+  inset: auto 0 calc(100% + 0.75rem) auto;
+  width: min(23rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 6rem);
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: 0 16px 40px #090d2440;
+}
+
+.portfolio-chat__panel h2 { margin: 0 0 0.75rem; font-size: 1.25rem; }
+.portfolio-chat__messages { max-height: min(17rem, 40dvh); overflow: auto; overflow-wrap: anywhere; }
+.portfolio-chat__messages p { margin: 0 0 0.75rem; white-space: pre-wrap; }
+.portfolio-chat__messages strong { display: block; }
+.portfolio-chat__panel form { display: flex; gap: 0.5rem; }
+.portfolio-chat__panel input {
+  min-width: 0;
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--text);
+}

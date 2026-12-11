@@ -23,6 +23,7 @@ import contactRoutes from './routes/contact.js';
 import analyticsRoutes from './routes/analytics.js';
 import settingsRoutes from './routes/settings.js';
 import uploadRoutes from './routes/upload.js';
+import portfolioChatRoutes from './routes/portfolioChat.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -102,6 +103,7 @@ app.use('/api/contact', contactRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/upload', uploadRoutes);
+app.use('/api/portfolio-chat', portfolioChatRoutes);
 
 app.get('/', (req, res) => {
   res.send('Portfolio API Server is Running');

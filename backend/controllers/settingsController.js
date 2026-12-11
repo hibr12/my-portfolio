@@ -2,7 +2,7 @@ import prisma from '../config/prisma.js';
 import ApiResponse from '../utils/ApiResponse.js';
 import { withRetry } from '../utils/withRetry.js';
 
-const DEFAULT_SETTINGS = {
+export const DEFAULT_SETTINGS = {
   hero: {
     name: 'Hibru Yitayew',
     title: 'Computer Science Student at Bahir Dar University',
