@@ -1321,34 +1321,6 @@ textarea {
   box-shadow: 0 8px 24px rgba(61, 214, 198, 0.15);
 }
 
-/* ===== LOADING SCREEN ANIMATIONS ===== */
-
-.loading-screen__brand {
-  animation: pulse-brand 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
-@keyframes pulse-brand {
-  0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 40%, transparent);
-  }
-  50% {
-    transform: scale(1.05);
-    box-shadow: 0 0 0 12px color-mix(in srgb, var(--primary) 0%, transparent);
-  }
-}
-
-.loading-screen__bar {
-  animation: loading-bar 1.5s ease-in-out infinite;
-  transform-origin: left center;
-}
-
-@keyframes loading-bar {
-  0% { transform: scaleX(0); }
-  50% { transform: scaleX(1); }
-  100% { transform: scaleX(0); }
-}
-
 /* ===== SKELETON LOADING STATES ===== */
 
 @keyframes skeleton-pulse {
@@ -1463,8 +1435,6 @@ textarea {
   .admin-form input,
   .admin-form textarea,
   .admin-form select,
-  .loading-screen__brand,
-  .loading-screen__bar,
   .hero__workspace-bg {
     animation: none !important;
     transition: none !important;
@@ -1590,51 +1560,6 @@ button:focus-visible {
 .profile-panel {
   position: relative;
   z-index: 1;
-}
-
-/* ===== LOADING SCREEN ===== */
-
-.loading-screen {
-  align-items: center;
-  background: var(--bg);
-  display: flex;
-  inset: 0;
-  justify-content: center;
-  position: fixed;
-  z-index: 9999;
-}
-
-.loading-screen__content {
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  width: min(280px, 80vw);
-}
-
-.loading-screen__brand {
-  align-items: center;
-  background: var(--primary);
-  border-radius: 12px;
-  color: #061113;
-  display: inline-flex;
-  font-weight: 800;
-  font-size: 2rem;
-  height: 4rem;
-  justify-content: center;
-  width: 4rem;
-}
-
-.loading-screen__bar {
-  background: var(--primary);
-  border-radius: 999px;
-  height: 3px;
-}
-
-.loading-screen__text {
-  color: var(--muted);
-  font-size: 0.85rem;
-  margin: 0;
 }
 
 /* ===== NAVIGATION PROGRESS ===== */
@@ -2841,8 +2766,6 @@ button:focus-visible {
   .admin-form input,
   .admin-form textarea,
   .admin-form select,
-  .loading-screen__brand,
-  .loading-screen__bar,
   .hero__workspace-bg {
     animation: none !important;
     transition: none !important;
