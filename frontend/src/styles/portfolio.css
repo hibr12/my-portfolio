@@ -63,16 +63,17 @@
 .portfolio-site :is(a, button, summary):focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
 
 .portfolio-site .portfolio-hero {
+  --hero-top: clamp(5rem, 12svh, 7rem);
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
   grid-template-areas:
     "intro portrait"
     "console portrait";
   align-items: center;
-  align-content: center;
+  align-content: start;
   gap: 2rem clamp(2rem, 7vw, 7rem);
   min-height: min(740px, 100svh);
-  padding-block: clamp(8rem, 15vh, 12rem) clamp(4rem, 10vh, 7rem);
+  padding-block: var(--hero-top) clamp(4rem, 10vh, 7rem);
   opacity: 1;
   transform: none;
 }
@@ -81,13 +82,13 @@
 
 .portfolio-hero__portrait {
   grid-area: portrait;
-  justify-self: center;
+  --portrait-max-width: 24rem;
+  place-self: start center;
   display: block;
-  width: min(100%, 24rem);
+  width: min(100%, var(--portrait-max-width), calc((100svh - var(--hero-top) - 1rem) * 0.75));
   height: auto;
   aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: center 35%;
+  object-fit: contain;
   border: 1px solid var(--line);
   border-radius: 1.3rem;
   box-shadow: 0 24px 64px #090d242b;
@@ -358,11 +359,11 @@
 @media (max-width: 850px) {
   .portfolio-site .portfolio-hero, .portfolio-skills { grid-template-columns: 1fr; }
   .portfolio-site .portfolio-hero {
-    grid-template-areas: "intro" "portrait" "console";
+    grid-template-areas: "portrait" "intro" "console";
     min-height: auto;
   }
 
-  .portfolio-hero__portrait { width: min(100%, 18rem); }
+  .portfolio-hero__portrait { --portrait-max-width: 18rem; }
 }
 
 @media (max-width: 560px) {
