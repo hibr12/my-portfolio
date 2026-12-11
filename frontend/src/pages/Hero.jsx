@@ -45,17 +45,23 @@ export default function Hero() {
         </div>
       </div>
 
+      <img
+        className="portfolio-hero__portrait"
+        src={hero.avatar}
+        alt={`Photo of ${hero.name}`}
+        width="960"
+        height="1280"
+        fetchPriority="high"
+      />
+
       <div className="portfolio-console" id="developer-console">
         <div className="portfolio-console__header">
           <h2>Developer console</h2>
           <span aria-hidden="true">&gt;_</span>
         </div>
         <div className="portfolio-console__profile">
-          <img src={hero.avatar} alt={`Photo of ${hero.name}`} width="72" height="72" />
-          <div>
-            <strong>{hero.name}</strong>
-            {social.github && <a href={social.github} target="_blank" rel="noreferrer">GitHub</a>}
-          </div>
+          <strong>{hero.name}</strong>
+          {social.github && <a href={social.github} target="_blank" rel="noreferrer">GitHub</a>}
         </div>
         <div className="portfolio-console__commands" role="group" aria-label="Developer commands">
           {Object.keys(commands).map((name) => (
