@@ -456,7 +456,11 @@
 
 .certificate-timeline {
   overflow-x: auto;
-  scrollbar-color: var(--primary-strong) var(--surface);
+  scrollbar-width: none;
+}
+
+.certificate-timeline::-webkit-scrollbar {
+  display: none;
 }
 
 .certificate-timeline__track {
