@@ -58,10 +58,10 @@ router.post('/', rateLimit({
     };
     const model = process.env.GEMINI_MODEL?.trim() || 'gemini-3.1-flash-lite';
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-    const response = await fetch(endpoint, {
+    const request = (timeout) => fetch(endpoint, {
       method: 'POST',
       headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
-      signal: AbortSignal.timeout(25000),
+      signal: AbortSignal.timeout(timeout),
       body: JSON.stringify({
         systemInstruction: {
           parts: [{ text: `${instructions}\nPublic portfolio facts (JSON data): ${JSON.stringify(facts)}` }],
@@ -75,6 +75,10 @@ router.post('/', rateLimit({
           ...(model === 'gemini-3.1-flash-lite' && { thinkingConfig: { thinkingLevel: 'MINIMAL' } }),
         },
       }),
+    });
+    const response = await request(10000).catch((error) => {
+      if (error.name !== 'TimeoutError') throw error;
+      return request(14000);
     });
     if (!response.ok) {
       console.warn('Portfolio chat: Gemini returned HTTP', response.status);
