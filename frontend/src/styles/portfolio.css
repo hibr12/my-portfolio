@@ -382,6 +382,36 @@
   z-index: 19;
 }
 
+.portfolio-chat__launcher {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: 1px solid #e2e7ff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 22%, #f1f4ff, #a8b9ff 58%, #8797ee);
+  color: #151e3c;
+  box-shadow: 0 0 14px #a8b9ff66, 0 8px 24px #090d2459;
+  cursor: pointer;
+}
+
+.portfolio-chat__launcher[aria-expanded="false"] {
+  animation: portfolio-chat-glow 2.4s ease-in-out 2;
+}
+
+.portfolio-chat__launcher:is(:hover, :focus-visible) {
+  background: radial-gradient(circle at 30% 22%, #fff, #c1cdff 58%, #a8b9ff);
+}
+
+@keyframes portfolio-chat-glow {
+  50% { box-shadow: 0 0 23px 4px #a8b9ff9c, 0 8px 24px #090d2459; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-chat__launcher[aria-expanded="false"] { animation: none; }
+}
+
 .portfolio-chat__panel {
   position: absolute;
   inset: auto 0 calc(100% + 0.75rem) auto;

@@ -34,8 +34,22 @@ export default function PortfolioChat() {
 
   return (
     <aside className="portfolio-chat" aria-label="Portfolio assistant">
-      <button className="button button--primary" type="button" aria-expanded={open} aria-controls="portfolio-chat-panel" onClick={() => setOpen(!open)}>
-        {open ? 'Close chat' : 'Ask about Hibru'}
+      <button
+        className="portfolio-chat__launcher"
+        type="button"
+        aria-label={open ? 'Close chat' : 'Ask about Hibru'}
+        aria-expanded={open}
+        aria-controls="portfolio-chat-panel"
+        title={open ? 'Close chat' : 'Ask about Hibru'}
+        onClick={() => setOpen(!open)}
+      >
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          {open ? (
+            <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          ) : (
+            <path d="M11 3c.9 4.1 2.9 6.1 7 7-4.1.9-6.1 2.9-7 7-.9-4.1-2.9-6.1-7-7 4.1-.9 6.1-2.9 7-7Zm8 11c.4 1.8 1.2 2.6 3 3-1.8.4-2.6 1.2-3 3-.4-1.8-1.2-2.6-3-3 1.8-.4 2.6-1.2 3-3Z" fill="currentColor" />
+          )}
+        </svg>
       </button>
       <div className="portfolio-chat__panel" id="portfolio-chat-panel" hidden={!open}>
         <h2>Ask about Hibru</h2>
