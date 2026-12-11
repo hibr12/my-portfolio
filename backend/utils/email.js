@@ -44,7 +44,7 @@ async function sendContactThankYou(visitorName, visitorEmail) {
 
 async function sendAdminNotification(contactName, contactEmail, message) {
   await send('admin contact notification', {
-    to: env.ADMIN_EMAIL,
+    to: env.CONTACT_NOTIFICATION_EMAIL || env.ADMIN_EMAIL,
     subject: 'New portfolio contact message',
     text: `From: ${contactName} (${contactEmail})\n\n${message}\n\nOpen your portfolio admin inbox to view the saved message.`,
     replyTo: contactEmail,

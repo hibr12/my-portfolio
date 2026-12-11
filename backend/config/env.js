@@ -26,6 +26,7 @@ const env = {
   RESEND_API_KEY: process.env.RESEND_API_KEY?.trim() || '',
   RESEND_FROM: process.env.RESEND_FROM?.trim() || '',
   ADMIN_EMAIL: process.env.ADMIN_EMAIL || '',
+  CONTACT_NOTIFICATION_EMAIL: process.env.CONTACT_NOTIFICATION_EMAIL?.trim() || '',
   RATE_LIMIT_WINDOW_MS: parseInt(process.env.RATE_LIMIT_WINDOW_MS, 10) || 15 * 60 * 1000,
   RATE_LIMIT_MAX: parseInt(process.env.RATE_LIMIT_MAX, 10) || 100,
 };
