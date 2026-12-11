@@ -1,11 +1,15 @@
 import { memo } from 'react';
 
 const ProjectCard = memo(function ProjectCard({ project }) {
+  const image = project.image === '/assets/image/memorygame.png'
+    ? '/assets/image/memorygame.png?v=c237f59'
+    : project.image;
+
   return (
     <article className="card project-card">
-      {project.image && (
+      {image && (
         <div className="project-card__image">
-          <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" decoding="async" />
+          <img src={image} alt={`${project.title} screenshot`} loading="lazy" decoding="async" />
         </div>
       )}
       <div className="project-card__content">
