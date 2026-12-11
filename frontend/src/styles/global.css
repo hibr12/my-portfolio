@@ -904,8 +904,16 @@ textarea {
 }
 
 .footer__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
   color: var(--text);
   font-weight: 800;
+}
+
+.footer__links svg {
+  flex: none;
+  color: var(--primary);
 }
 
 /* ===== SCROLL REVEAL SYSTEM ===== */
