@@ -13,15 +13,33 @@ const projectMonth = new Intl.DateTimeFormat('en', {
 
 const normalizeRepository = (url) => (url ?? '').replace(/\/$/, '').replace(/\.git$/i, '').toLowerCase();
 
+const archiveRepositories = new Set([
+  'https://github.com/hibr12/onlinelibrary',
+  'https://github.com/hibr12/memorygame',
+  'https://github.com/hibr12/e-learning-2',
+]);
+const visibleProjectCount = 3;
+
 function getPortfolioProjects(projects) {
-  const enriched = projects.map((project) => {
-    const metadata = featuredProjects.find((entry) => normalizeRepository(project.github) === entry.github);
-    return { ...metadata, ...project, repositoryCreated: metadata?.repositoryCreated || project.createdAt?.slice(0, 10) };
-  });
-  const featured = enriched.filter((project) => project.featured);
-  const otherProjects = enriched.filter((project) => !project.featured);
+  const featured = [];
+  const archived = [];
+
+  for (const project of projects) {
+    const repository = normalizeRepository(project.github);
+    const isArchived = archiveRepositories.has(repository);
+    if (!project.featured && !isArchived) continue;
+
+    const metadata = featuredProjects.find((entry) => repository === entry.github);
+    const item = { ...metadata, ...project, repositoryCreated: metadata?.repositoryCreated || project.createdAt?.slice(0, 10) };
+    if (isArchived) archived.push(item);
+    else featured.push(item);
+  }
+
   featured.sort((first, second) => (second.repositoryCreated || '').localeCompare(first.repositoryCreated || ''));
-  return { featured, otherProjects };
+  return {
+    featured: featured.slice(0, visibleProjectCount),
+    otherProjects: [...featured.slice(visibleProjectCount), ...archived],
+  };
 }
 
 const Projects = memo(function Projects() {
