@@ -1,9 +1,13 @@
 import { memo } from 'react';
 
+const screenshotVersions = new Map([
+  ['/assets/image/memorygame.png', 'c237f59'],
+  ['/assets/image/onlinelibrary.png', '15cc16a'],
+]);
+
 const ProjectCard = memo(function ProjectCard({ project }) {
-  const image = project.image === '/assets/image/memorygame.png'
-    ? '/assets/image/memorygame.png?v=c237f59'
-    : project.image;
+  const version = screenshotVersions.get(project.image);
+  const image = version ? `${project.image}?v=${version}` : project.image;
 
   return (
     <article className="card project-card">
