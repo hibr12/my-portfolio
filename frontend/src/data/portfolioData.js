@@ -40,6 +40,7 @@ export const featuredProjects = [
 export const projects = [
   {
     title: 'Memory Game',
+    repositoryCreated: '2025-12-16',
     description:
       'this is two-player memory game built with React, featuring a grid of cards that players flip to find matching pairs, with score tracking and a reset option.',
     technologies: ['React', 'Node.js'],
@@ -49,6 +50,7 @@ export const projects = [
   },
   {
     title: 'Online Library System',
+    repositoryCreated: '2026-02-06',
     description: 'CRUD system for managing books and patrons with database integration and clean admin workflows.',
     technologies: ['React', 'Node.js', 'Express', 'MySQL'],
     github: 'https://github.com/hibr12/onlinelibrary.git',
