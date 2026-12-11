@@ -10,7 +10,6 @@ import { mkdirSync } from 'fs';
 import env from './config/env.js';
 import connectDB from './config/db.js';
 import logger from './utils/logger.js';
-import emailService from './utils/email.js';
 import errorHandler from './middleware/errorHandler.js';
 import { health } from './controllers/healthController.js';
 import { getUpload } from './controllers/uploadController.js';
@@ -134,11 +133,6 @@ const start = async () => {
       logger.info(`Server running on port ${env.PORT}`);
       logger.info(`Environment: ${env.NODE_ENV || 'development'}`);
       logger.info(`API base URL: http://localhost:${env.PORT}/api`);
-    });
-
-    // Initialize email service in the background WITHOUT 'await'
-    emailService.init().catch((err) => {
-      logger.warn(`Email service setup warning: ${err.message}`);
     });
 
   } catch (error) {
