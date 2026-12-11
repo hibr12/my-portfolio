@@ -439,3 +439,149 @@
   background: var(--bg);
   color: var(--text);
 }
+
+.certificate-timeline__toggle,
+.certificate-details__close {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.certificate-timeline__toggle {
+  margin-bottom: 0.75rem;
+}
+
+.certificate-timeline {
+  overflow-x: auto;
+  scrollbar-color: var(--primary-strong) var(--surface);
+}
+
+.certificate-timeline__track {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: 1.4rem 0.35rem 0.75rem;
+  list-style: none;
+}
+
+.certificate-timeline__track::before {
+  position: absolute;
+  inset: 0.5rem 0 auto;
+  border-top: 1px solid var(--line);
+  content: '';
+}
+
+.certificate-timeline__track li {
+  position: relative;
+  width: min(18rem, 76vw);
+}
+
+.certificate-timeline__track li::before {
+  position: absolute;
+  top: -1.12rem;
+  left: 1.2rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--primary);
+  content: '';
+}
+
+.certificate-timeline__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  height: 100%;
+  min-height: 12rem;
+  padding: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.certificate-timeline__date {
+  color: var(--primary);
+  font: 500 0.78rem var(--mono-font);
+}
+
+.certificate-timeline__title {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.certificate-timeline__issuer {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.certificate-timeline__preview {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0.5rem;
+  background: var(--surface-strong);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.certificate-timeline__preview img {
+  width: 100%;
+  height: 100%;
+  max-height: 11rem;
+  object-fit: contain;
+}
+
+.certificate-timeline__card:is(:hover, :focus-visible) .certificate-timeline__preview {
+  opacity: 1;
+}
+
+.certificate-details {
+  width: min(52rem, calc(100vw - 2rem));
+  max-height: 90dvh;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.certificate-details::backdrop {
+  background: #090d24c9;
+}
+
+.certificate-details__body {
+  padding: clamp(1rem, 4vw, 2rem);
+}
+
+.certificate-details__close {
+  display: block;
+  margin: 0 0 0.75rem auto;
+}
+
+.certificate-details__body img {
+  display: block;
+  max-width: 100%;
+  max-height: 65dvh;
+  margin: 1rem auto 0;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .certificate-timeline__toggle { display: none; }
+}

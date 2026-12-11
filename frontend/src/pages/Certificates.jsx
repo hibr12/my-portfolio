@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useState, useMemo } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import SectionHeading from '../components/SectionHeading.jsx';
 import { useData } from '../context/DataContext.jsx';
 import { useInView } from '../hooks/useInView.js';
@@ -8,63 +8,49 @@ const certificateDate = new Intl.DateTimeFormat('en', {
   timeZone: 'UTC',
 });
 
-const CERT_ENTRANCE_DIRECTIONS = [
-  'reveal-slide-left',
-  'reveal-slide-right',
-  'reveal-slide-up',
-  'reveal-scale',
-  'reveal-flip-x',
-];
-
-function getCertDirection(index) {
-  return CERT_ENTRANCE_DIRECTIONS[index % CERT_ENTRANCE_DIRECTIONS.length];
+function IssuedDate({ certificate }) {
+  return certificate.issuedOn
+    ? <time dateTime={certificate.issuedOn}>{certificateDate.format(new Date(certificate.issuedOn))}</time>
+    : certificate.year;
 }
-
-const CertificateCard = memo(function CertificateCard({ certificate, index, onSelect }) {
-  const [ref, isInView] = useInView();
-  const directionClass = useMemo(() => getCertDirection(index), [index]);
-
-  return (
-    <article
-      ref={ref}
-      className={`card certificate-card certificate-card-3d ${directionClass} reveal-delay-${index + 1} ${isInView ? 'is-visible' : ''}`}
-      key={certificate.id || certificate.title}
-    >
-      <span>
-        {certificate.issuedOn ? (
-          <time dateTime={certificate.issuedOn}>{certificateDate.format(new Date(certificate.issuedOn))}</time>
-        ) : certificate.year}
-      </span>
-      <h3>{certificate.title}</h3>
-      <p>{certificate.issuer}</p>
-      {certificate.description && <p>{certificate.description}</p>}
-      {certificate.image && (
-        <button type="button" onClick={() => onSelect(certificate)}>
-          View Certificate
-        </button>
-      )}
-    </article>
-  );
-});
 
 const Certificates = memo(function Certificates() {
   const { certificates } = useData();
   const [activeCertificate, setActiveCertificate] = useState(null);
+  const [paused, setPaused] = useState(false);
   const [sectionRef, sectionInView] = useInView({ threshold: 0.1 });
-
-  const handleClose = useCallback(() => setActiveCertificate(null), []);
+  const viewport = useRef(null);
+  const dialog = useRef(null);
+  const milestones = useMemo(() => [...certificates].sort((first, second) =>
+    (second.issuedOn || second.year || '').localeCompare(first.issuedOn || first.year || '')
+  ), [certificates]);
 
   useEffect(() => {
-    if (!activeCertificate) return undefined;
+    const track = viewport.current;
+    if (!track || paused || activeCertificate) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const hoverAvailable = window.matchMedia('(hover: hover)');
+    let timer;
+    const observer = new IntersectionObserver(([entry]) => {
+      clearInterval(timer);
+      if (!entry.isIntersecting) return;
 
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        setActiveCertificate(null);
-      }
+      timer = setInterval(() => {
+        if (reducedMotion.matches || track.matches(':focus-within') ||
+            (hoverAvailable.matches && track.matches(':hover'))) return;
+        const end = track.scrollWidth - track.clientWidth;
+        if (end > 0) track.scrollLeft = track.scrollLeft >= end - 1 ? 0 : track.scrollLeft + 1;
+      }, 40);
+    });
+    observer.observe(track);
+    return () => {
+      observer.disconnect();
+      clearInterval(timer);
     };
+  }, [activeCertificate, paused, milestones.length]);
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+  useEffect(() => {
+    if (activeCertificate && !dialog.current.open) dialog.current.showModal();
   }, [activeCertificate]);
 
   return (
@@ -73,43 +59,72 @@ const Certificates = memo(function Certificates() {
         Course completions and awards from my work in software development and networking.
       </SectionHeading>
 
-      <div className="certificates-grid perspective-container">
-        {certificates.map((certificate, index) => (
-          <CertificateCard
-            certificate={certificate}
-            index={index}
-            onSelect={setActiveCertificate}
-            key={certificate.id || certificate.title}
-          />
-        ))}
-      </div>
+      {milestones.length > 0 && (
+        <>
+          <button
+            type="button"
+            className="certificate-timeline__toggle"
+            aria-controls="certificate-timeline"
+            onClick={() => setPaused(!paused)}
+          >
+            {paused ? 'Resume timeline' : 'Pause timeline'}
+          </button>
+          <div
+            className="certificate-timeline"
+            id="certificate-timeline"
+            ref={viewport}
+            onPointerDown={(event) => {
+              if (event.pointerType === 'touch') setPaused(true);
+            }}
+          >
+            <ol className="certificate-timeline__track" aria-label="Certificates, newest first">
+              {milestones.map((certificate) => (
+                <li key={certificate.id || certificate.title}>
+                  <button
+                    type="button"
+                    className="certificate-timeline__card"
+                    aria-haspopup="dialog"
+                    onClick={() => setActiveCertificate(certificate)}
+                  >
+                    <span className="certificate-timeline__date"><IssuedDate certificate={certificate} /></span>
+                    <span className="certificate-timeline__title">{certificate.title}</span>
+                    <span className="certificate-timeline__issuer">{certificate.issuer}</span>
+                    {certificate.image && (
+                      <span className="certificate-timeline__preview" aria-hidden="true">
+                        <img src={certificate.image} alt="" loading="lazy" decoding="async" />
+                      </span>
+                    )}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </>
+      )}
 
-      {activeCertificate && (
-        <div
-          className="certificate-viewer"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${activeCertificate.title} certificate`}
-          onClick={handleClose}
-        >
-          <div className="certificate-viewer__panel" onClick={(event) => event.stopPropagation()}>
-            <button
-              className="certificate-viewer__close"
-              type="button"
-              aria-label="Close certificate viewer"
-              onClick={handleClose}
-            >
+      <dialog
+        className="certificate-details"
+        ref={dialog}
+        aria-labelledby="certificate-details-title"
+        onClose={() => setActiveCertificate(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current.close();
+        }}
+      >
+        {activeCertificate && (
+          <article className="certificate-details__body">
+            <button className="certificate-details__close" type="button" onClick={() => dialog.current.close()}>
               Close
             </button>
-            <img
-              src={activeCertificate.image}
-              alt={`${activeCertificate.title} certificate`}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        </div>
-      )}
+            <h3 id="certificate-details-title">{activeCertificate.title}</h3>
+            <p>{activeCertificate.issuer} · <IssuedDate certificate={activeCertificate} /></p>
+            {activeCertificate.description && <p>{activeCertificate.description}</p>}
+            {activeCertificate.image && (
+              <img src={activeCertificate.image} alt={`${activeCertificate.title} certificate`} />
+            )}
+          </article>
+        )}
+      </dialog>
     </section>
   );
 });
