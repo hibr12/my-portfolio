@@ -20,11 +20,16 @@ const Footer = memo(function Footer() {
             GitHub
           </a>
         )}
-        {social.linkedin && (
-          <a href={social.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn
-          </a>
-        )}
+        <a href="https://www.linkedin.com/in/hibru-yitayew-8a9607401/" target="_blank" rel="noopener noreferrer">
+          LinkedIn
+        </a>
+        <a href="https://www.youtube.com/@hibru-w1v7t" target="_blank" rel="noopener noreferrer">
+          YouTube
+        </a>
+        <a href="https://t.me/hibrtech" target="_blank" rel="noopener noreferrer">
+          Telegram
+        </a>
+        <a href="mailto:hibruyitayew96@gmail.com">Email</a>
         {social.twitter && (
           <a href={social.twitter} target="_blank" rel="noopener noreferrer">
             Twitter
