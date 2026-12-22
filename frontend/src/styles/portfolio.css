@@ -598,3 +598,8 @@
 
 .portfolio-site, .portfolio-site *, .portfolio-site *::before, .portfolio-site *::after { border-color: transparent !important; }
 .portfolio-site :focus-visible { outline: 2px solid var(--primary) !important; outline-offset: 2px; }
+
+.portfolio-site .card, .portfolio-site .button--secondary, .portfolio-site .contact-form { background-clip: padding-box !important; }
+.portfolio-site .card::before { content: none !important; }
+.portfolio-site .card:hover, .portfolio-site .project-card:hover, .portfolio-site .certificate-card:hover, .portfolio-site .skill-card:hover, .portfolio-site .project-card-3d:hover, .portfolio-site .certificate-card-3d:hover, .portfolio-site .skill-card-3d:hover, .portfolio-site .profile-panel-3d:hover { box-shadow: var(--shadow-strong) !important; }
+.portfolio-site .button:hover { box-shadow: 0 22px 50px color-mix(in srgb, var(--primary) 35%, transparent) !important; }
