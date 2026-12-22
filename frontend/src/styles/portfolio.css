@@ -595,3 +595,6 @@
 .portfolio-hero__proof:hover { border-color: var(--primary); color: var(--primary); }
 .portfolio-hero h1 { font-size: clamp(3rem, 6.2vw, 6rem); }
 .portfolio-hero__portrait { object-fit: cover; }
+
+.portfolio-site, .portfolio-site *, .portfolio-site *::before, .portfolio-site *::after { border-color: transparent !important; }
+.portfolio-site :focus-visible { outline: 2px solid var(--primary) !important; outline-offset: 2px; }
