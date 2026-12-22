@@ -39,6 +39,7 @@ export default function Hero() {
         <h1>{hero.name}</h1>
         <p className="portfolio-hero__role">{hero.title}</p>
         <p className="portfolio-hero__bio">{hero.bio}</p>
+        <a className="portfolio-hero__proof" href="#certificates">Second place · OpenAI DevDay Community Hackathon ↗</a>
         <div className="hero__actions">
           <a className="button button--primary" href="#projects">Explore projects</a>
           <a className="button button--secondary" href="#contact">Get in touch</a>
