@@ -48,7 +48,7 @@ export default function Hero() {
 
       <img
         className="portfolio-hero__portrait"
-        src={hero.avatar}
+        src={hero.avatar === '/assets/image/hib2.jpg' ? hero.avatar + '?v=20261222' : hero.avatar}
         alt={`Photo of ${hero.name}`}
         width="960"
         height="1280"
