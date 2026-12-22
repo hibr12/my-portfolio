@@ -359,7 +359,7 @@
 @media (max-width: 850px) {
   .portfolio-site .portfolio-hero, .portfolio-skills { grid-template-columns: 1fr; }
   .portfolio-site .portfolio-hero {
-    grid-template-areas: "portrait" "intro" "console";
+    grid-template-areas: "intro" "portrait" "console";
     min-height: auto;
   }
 
